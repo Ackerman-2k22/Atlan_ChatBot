@@ -1,0 +1,116 @@
+version: "3.1"
+
+rules:
+
+- rule: Dire bonjour chaque fois que l'utilisateur dit au bonjour
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- rule: Dire au revoir chaque fois que l'utilisateur dit au revoir
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Dire 'Je suis un bot' chaque fois que l'utilisateur défie
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- rule: Repondre aux remerciements
+  steps:
+  - intent: thanks
+  - action: utter_thanks
+
+- rule: Repondre aux demandes de bien être
+  steps:
+  - intent: ask_mood
+  - action: utter_ask_mood
+
+#- rule: Provide assistance whenever the user reports an issue
+#  steps:
+#  - intent: report_issue
+#  - action: utter_ask_issue_description
+#  - active_loop: issue_description
+
+
+
+#    - action: utter_ask_username
+
+- rule: User reports an issue
+  steps:
+  - intent: report_issue
+  - action: utter_ask_issue_description
+
+- rule: Categorize issue
+  steps:
+    - action: utter_ask_issue_description
+    - intent: incident_description
+    - action: action_ask_confirmation
+
+- rule: Enchaînement après catégorisation de l'incident
+  steps:
+    - action: action_ask_confirmation
+    - intent: affirm
+    - action: action_categorize_issue     
+    - action: utter_ask_username
+    
+
+#- rule: Activate user info form
+#  steps:
+#    - intent: inform
+#    - action: user_info_form
+#    - active_loop: user_info_form
+
+- rule: Soumission du formulaire d'information nom d'utilisateur
+  steps:
+    - action: utter_ask_username
+    - intent: username_inform
+    - action: action_extract_username
+    - action: phone_number_info_form
+    - active_loop: phone_number_info_form
+
+- rule: Soumission du formulaire d'information téléphonique
+  condition:
+    - active_loop: phone_number_info_form
+  steps:
+    - action: phone_number_info_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_register_issue
+
+#- rule: Username registration
+#  steps:
+#    - action: utter_ask_username
+#    - intent: inform_username
+#    - action: action_extract_username
+#    - action: action_register_issue
+
+#    - active_loop: issue_description
+#    - action: action_categorize_issue
+#    - active_loop: null
+#    - action: utter_ask_confirmation
+
+- rule: Check progress of an incident
+  steps:
+    - intent: check_progress
+    - action: utter_ask_incident_number
+
+- rule: Provide progression
+  steps:
+    - action: utter_ask_incident_number
+    - intent: incident_number_inform
+    - action: action_check_progress
+
+#- rule: Provide solution for reported issue
+#  steps:
+#    - intent: report_issue
+#    - action: action_provide_solution
+#
+#- rule: User denies
+#  steps:
+#  - intent: deny
+#  - action: utter_deny
+#
+

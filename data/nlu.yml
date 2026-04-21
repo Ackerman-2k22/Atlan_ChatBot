@@ -1,0 +1,284 @@
+version: "3.1"
+
+nlu:
+
+  ######################################################SALUTATIONS################################################################
+- intent: greet
+  examples: |
+    - hey
+    - bonjour
+    - salut
+    - bonsoir
+    - hello
+    - coucou
+    - hi
+    - hello there
+    - hey there
+    - allons-y
+    - yo
+    - good morning
+    - good evening
+    - bonne après-midi
+    - salut comment ça va?
+    - bonjour, comment puis-je t'aider?
+    - salut, ravi de te voir ici!
+
+- intent: thanks
+  examples: |
+    - merci
+    - merci beaucoup
+    - je vous remercie
+    - merci infiniment
+    - merci pour votre aide
+    - je suis reconnaissant
+    - je vous suis reconnaissant
+    - un grand merci
+    - merci pour ça
+    - thanks
+    - thanks you
+    - je tiens à vous remercier
+    - je vous suis reconnaissant pour votre soutien
+    - je vous suis reconnaissant de votre assistance
+
+- intent: goodbye
+  examples: |
+    - au revoir
+    - ciao
+    - à plus tard
+    - bonne nuit
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+    - passe une bonne journée!
+    - à bientôt!
+    - prends soin de toi!
+
+- intent: username_inform
+  examples: |
+    - mon nom d'utilisateur est [Jean Dupont](username)
+    - [Marie Curie](username)
+
+- intent: phone_number_inform
+  examples: |    
+    - mon numéro de téléphone est [0123456789](phone_number)
+    - [9876543210](phone_number)
+    
+
+  ######################################################BESOINS################################################################
+- intent: incident_description
+  examples: |
+    - mon compte a été [piraté](category)
+    - compte [bloqué](category) sans raison
+    - mon compte s'est fait [piraté](category)
+    - mon compte a été [bloqué](category)
+    - Je ne peux pas effectuer de [transactions](category)
+    - J'ai des [transactions](category) manquantes
+    - Ma [carte](category) ne fonctionne pas
+    - J'ai besoin d'aide avec un [virement](category)
+    - Je ne peux pas me connecter à mon [compte](category)
+    - Je soupçonne une [fraude](category) sur mon compte
+    - J'ai reçu un [email](category) suspect de la banque
+    - Je souhaite signaler une [activité](category) suspecte
+    - Je ne peux pas accéder à mon [solde](category) en ligne
+    - J'ai des problèmes avec mon [code PIN](category)
+    - Je souhaite bloquer ma [carte](category) perdue
+
+
+- lookup: category
+  examples: |
+    - Piratage
+    - Blocage
+    - Transactions
+    - Carte
+    - Virement
+    - Compte
+    - Fraude
+    - Email
+    - Activité
+    - Solde
+    - Code PIN
+
+
+- intent: check_balance
+  examples: |
+    - Quel est le solde de mon compte ?
+    - Combien d'argent ai-je sur mon compte ?
+    - Pouvez-vous me dire mon solde ?
+
+- intent: transactions_history
+  examples: |
+    - Montre-moi mes dernières transactions
+    - J'aimerais voir l'historique de mes transactions
+    - Quelles sont les transactions récentes sur mon compte ?
+
+- intent: request_chequebook
+  examples: |
+    - Je voudrais commander un chéquier
+    - Comment puis-je demander un chéquier ?
+    - Pouvez-vous m'aider à obtenir un nouveau chéquier ?
+
+- intent: report_issue
+  examples: |
+    - j'ai un problème
+    - je rencontre un problème technique
+    - j'ai un soucis
+    - je souhaite signalé un problème
+    - j'ai besoin d'aide
+    - j'ai besoin d'assistance
+    - j'ai un problème avec mon compte
+    - j'ai un problème avec ma carte
+    - j'ai un problème avec mon solde
+    - j'ai un problème avec mes transactions
+    - j'ai un problème avec mon virement
+    - j'ai un problème avec mon code PIN
+    - j'ai un problème avec mon chéquier
+  ######################################################SOLUTIONS################################################################
+
+#- intent: provide_solution
+#  examples: |
+#    - J'ai une solution pour vous
+#    - Voici comment résoudre votre problème
+#    - Je peux vous aider avec ça
+
+- intent: request_human_agent
+  examples: |
+    - Je préfère parler à un agent humain
+    - J'ai besoin d'aide d'un membre du personnel
+    - Pouvez-vous transférer mon problème à un agent ?
+
+- intent: check_progress
+  examples: |
+    - Vérifier l'état de mon incident
+    - Où en est la résolution de mon problème ?
+    - Quel est le statut de mon incident ?
+    - Je souhaite avoir le suivi de la résolution de mon problème
+    - A quel niveau se situe mon problème ?
+    - Je veux avoir la progression de la résolution de mon problème
+    - Je veux avoir la progression de la résolution de mon incident
+    - Je veux avoir la progression de la résolution de mon soucis
+    - Je veux avoir la progression de la résolution de mon problème technique
+
+- intent: incident_number_inform
+  examples: |
+    - Mon numéro d'incident est [123ABC](incident_number)
+    - Voici mon numéro d'incident : [456DEF](incident_number)
+    - Le numéro est [789GHI](incident_number)
+    - [321JKL](incident_number) est le numéro d'incident
+    - Numéro d'incident [654MNO](incident_number)
+    - C'est le [987PQR](incident_number)
+    - numéro d'incident [852STU](incident_number)
+    - [741VWX](incident_number), c'est mon numéro
+    - J'ai reçu le numéro d'incident [963YZA](incident_number)
+    - Mon incident est identifié par le numéro [675BCD](incident_number)
+
+  ######################################################REPONSES################################################################
+
+- intent: affirm
+  examples: |
+    - oui
+    - o
+    - en effet
+    - bien sûr
+    - ça me va
+    - correct
+    - absolument
+    - exactement
+    - tout à fait
+    - yep
+    - t'as tout compris
+    - yes
+    - ouais
+    - ouaip
+    - yeah
+    - yes
+    - c'est ça 
+
+- intent: deny
+  examples: |
+    - non
+    - n
+    - jamais
+    - je ne pense pas
+    - je n'aime pas ça
+    - pas question
+    - pas vraiment
+    - absolument pas
+    - certainement pas
+    - pas du tout
+    - c'est pas ça
+    - tu te trompes
+    - no
+    - nope
+
+######################################################HUMEURS################################################################
+
+- intent: ask_mood
+  examples: |
+    - comment vas-tu ?
+    - tu vas bien ?
+    - tu vas pas mal ?
+    - tu vas bien ou pas ?
+    - ça va ?
+    - on dit quoi ?
+    - ça dit quoi ?
+    - quoi de neuf ?
+
+
+- intent: mood_great
+  examples: |
+    - parfait
+    - génial
+    - incroyable
+    - je me sens comme un roi
+    - merveilleux
+    - je me sens très bien
+    - je vais bien
+    - je vais super bien
+    - je vais sauver le monde
+    - super excité
+    - extrêmement bien
+    - si parfait
+    - si bon
+    - si parfait
+    - je suis au top de ma forme
+    - je suis de bonne humeur
+    - tout va pour le mieux
+
+- intent: mood_unhappy
+  examples: |
+    - ma journée était horrible
+    - je suis triste
+    - je ne me sens pas très bien
+    - je suis déçu
+    - super triste
+    - je suis tellement triste
+    - triste
+    - très triste
+    - malheureux
+    - pas bon
+    - pas très bon
+    - extrêmement triste
+    - si triste
+    - ça ne va pas du tout
+    - je suis déprimé
+    - je me sens déçu
+
+  ######################################################BOT################################################################
+- intent: bot_challenge
+  examples: |
+    - es-tu un bot ?
+    - es-tu un humain ?
+    - est-ce que je parle à un bot ?
+    - est-ce que je parle à un humain ?
+    - es-tu réel ?
+    - es-tu une intelligence artificielle ?
+    - est-ce que tu es une machine ?
+    - tu sembles si humain, es-tu vraiment un bot ?
+
+- intent: categorize_issue
+  examples: |
+    - en fait,
+    - le truc est que,

@@ -1,0 +1,155 @@
+version: "3.1"
+
+stories:
+
+  ######################################################BASIC################################################################
+- story: happy path
+  steps:
+  - intent: greet
+  - action: utter_greet
+  #- intent: mood_great
+  #- action: utter_happy
+
+#- story: sad path 1
+#  steps:
+#  - intent: greet
+#  - action: utter_greet
+#  - intent: mood_unhappy
+#  - intent: affirm
+#  - action: utter_happy
+
+
+  ######################################################RESOLUTIONS################################################################
+#- story: request chequebook
+#  steps:
+#  - intent: request_chequebook
+#  - action: utter_request_chequebook
+
+- story: check balance
+  steps:
+  - intent: check_balance
+  - action: utter_check_balance
+
+- story: transactions history
+  steps:
+  - intent: transactions_history
+  - action: utter_transactions_history
+
+
+#- story: User reports an issue and requests a solution
+#  steps:
+#  - intent: report_issue
+#  - action: utter_ask_issue_description
+#  - intent: provide_solution
+#  - action: utter_provide_solution
+
+
+- story: 
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_mood
+  - action: utter_ask_mood
+  - intent: mood_great
+  - action: utter_happy
+
+
+- story: 
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_mood
+  - action: utter_ask_mood
+  - intent: mood_unhappy
+  - action: utter_mood_unhappy
+
+- story: Incident
+  steps:
+  - intent: report_issue
+  - action: utter_ask_issue_description
+  - intent: incident_description
+  - action: action_ask_confirmation
+  - intent: affirm
+  - action: action_categorize_issue
+  - action: utter_ask_username
+  - intent: username_inform
+  - action: action_extract_username
+  - action: phone_number_info_form
+  - active_loop: phone_number_info_form
+  - active_loop: null
+  - slot_was_set:
+      - requested_slot: null
+  - action: action_register_issue
+
+
+- story:  Check Progression
+  steps:
+    - intent: check_progress
+    - action: utter_ask_incident_number
+    - intent: incident_number_inform
+    - action: action_check_progress
+
+#  - action: user_info_form
+#  - active_loop: user_info_form
+#  - active_loop: null
+#  - action: action_register_issue
+#  - action: utter_confirm_issue
+
+#  - action: utter_issue_registered
+
+- story: Dire bonjour chaque fois que l'utilisateur dit au bonjour
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- story: Dire au revoir chaque fois que l'utilisateur dit au revoir
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: Dire 'Je suis un bot' chaque fois que l'utilisateur défie
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- story: Repondre aux remerciements
+  steps:
+  - intent: thanks
+  - action: utter_thanks
+
+#- story: User reports an issue and requests human agent
+#  steps:
+#  - intent: report_issue
+#  - action: utter_ask_issue_description
+#  - intent: request_human_agent
+#  - action: utter_transfer_to_human_agent
+
+
+#- story: Confirm issue
+#  steps:
+#  - intent: report_issue
+#  - action: utter_ask_confirmation
+#  - intent: affirm
+#  - action: utter_confirm_issue
+#  - action: action_register_issue
+#  - action: utter_issue_registered
+
+
+#- story: Utter affirmation
+#  steps:
+#  - intent: affirm
+#  - action: utter_affirm
+
+- story: User expresses dissatisfaction
+  steps:
+  - intent: mood_unhappy
+  - action: utter_mood_unhappy
+
+#- story: User checks progress
+#  steps:
+#  - intent: check_progress
+#  - action: utter_check_progress
+
+
+
+

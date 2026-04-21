@@ -1,0 +1,186 @@
+version: "3.1"
+
+intents:
+  - greet
+  - check_balance
+  - transactions_history
+  - request_chequebook
+  - report_issue
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+  - request_human_agent
+  - check_progress
+  - categorize_issue
+  - thanks
+  - incident_description
+  - username_inform
+  - phone_number_inform
+  - incident_number_inform
+  - ask_mood
+
+
+responses:
+  ######################################################SALUTATIONS################################################################
+  utter_greet:
+    - text: "Bonjour ! Comment puis-je vous aider aujourd'hui ?"
+    - text: "Salut ! Comment puis-je vous assister ?"
+    - text: "Bonjour, que puis-je faire pour vous ?"
+
+  utter_thanks:
+    - text: "Je vous en prie !"
+    - text: "De rien"
+    - text: "C'était un plaisir"
+    - text: "Je suis là pour vous aider."
+    - text: "N'hésitez pas à me poser d'autres questions."
+
+  utter_goodbye:
+    - text: "Au revoir"
+    - text: "À bientôt"
+    - text: "Passez une bonne journée !"
+
+  ######################################################SOLUTIONS################################################################
+
+  utter_ask_mood:
+  - text: "Je suis en forme et vous ?"
+  - text: "Je vais bien et vous ?"
+
+  utter_ask_issue_description:
+    - text: "Je suis désolé d'entendre que vous rencontrez un problème. Pouvez-vous me donner plus de détails sur votre problème ?"
+
+  utter_categorize_issue:
+    - text: "J'ai identifié votre problème comme étant un problème de [catégorie]."
+
+  utter_ask_provide_solution:
+    - text: "Voici une proposition de solution pour votre problème : [solution]. Est-ce qu'elle a resolu votre problème ?"
+
+  utter_transfer_to_human_agent:
+    - text: "Je vais transférer votre problème à un agent humain. Veuillez patienter un instant."
+
+  utter_ask_username:
+    - text: "Veuillez entrer votre nom d'utilisateur (Prénom Nom) :"
+
+  utter_ask_username_phone_number:
+    - text: "Veuillez entrer votre nom d'utilisateur (Prénom Nom) et votre numéro de téléphone (6XXXXXXXX):"
+
+  utter_ask_phone_number:
+    - text: "Veuillez entrer votre numéro de téléphone :"
+
+  utter_ask_confirmation:
+    - text: "D'accord, voici comment je reformulerais votre problème : [reformulation], c'est bien de ça qu'il s'agit ?"
+
+  utter_check_progress:
+    - text: "L'état actuel de votre incident [numéro d'incident] est [statut]."
+
+  utter_confirm_issue:
+    - text: "Compris, voici votre numéro d'incident [numéro d'incident] à fournir lors de la vérification de la progressin de la résolution de votre problème"
+
+  utter_issue_registered:
+    - text: "J'ai enregistré votre problème avec succès. Merci !"
+
+  ######################################################QUESTIONS################################################################
+  utter_did_that_help:
+
+  - text: "Est-ce que cela t'a aidé ?"
+  - text: "As-tu trouvé cela utile ?"
+  - text: "Est-ce que ça a répondu à ta question ?"
+
+  utter_check_balance:
+    - text: "Votre solde actuel est de XXX FCFA."
+
+  utter_transactions_history:
+    - text: "Voici vos dernières transactions : ..."
+
+  utter_ask_incident_number:
+    - text: "Pour vérifier l'état de votre incident, veuillez fournir votre numéro d'incident :"
+
+  utter_request_chequebook:
+    - text: "Je vais vous aider à commander un nouveau chéquier. Veuillez patienter un instant..."
+
+  utter_report_issue:
+    - text: "Je suis désolé d'entendre que vous rencontrez un problème. Je vais transférer votre demande à notre équipe d'assistance technique."
+
+  ######################################################REPONSES################################################################
+  utter_affirm:
+  - text: "D'accord"
+  - text: "Compris"
+  - text: "Bien sûr !"
+
+  utter_deny:
+  - text: "Non"
+  - text: "Pas vraiment"
+  - text: "Je ne pense pas"
+
+######################################################HUMEURS################################################################
+  utter_happy:
+  - text: "Super, je suis content pour toi !"
+  - text: "C'est génial de l'entendre !"
+  - text: "Je suis ravi que tu te sentes bien !"
+
+  utter_mood_unhappy:
+  - text: "Oh non, que s'est-il passé ?"
+  - text: "Je suis désolé d'entendre ça. Comment puis-je t'aider ?"
+  - text: "Ne t'inquiète pas, ça va aller. Comment puis-je améliorer ta journée ?"
+
+
+  ######################################################BOT################################################################
+  utter_iamabot:
+  - text: "Je suis un Bot, mon nom est BACM bot."
+  - text: "Je suis un assistant virtuel, mon nom est BACM bot."
+  - text: "Je suis un robot conversationnel, je suis BACM bot."
+
+
+
+actions:
+  - action_check_progress
+  - action_categorize_issue
+  - action_register_issue
+  - action_provide_solution
+  - action_ask_confirmation
+  - action_extract_username
+
+entities :
+  - phone_number
+  - username
+  - category
+  - incident_number
+
+
+slots:
+  username:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: username
+
+  phone_number:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: phone_number
+
+  incident_number:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: incident_number
+
+  category:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: category
+
+forms:
+  phone_number_info_form:
+    required_slots:
+      - phone_number
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
